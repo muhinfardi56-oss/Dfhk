@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Aura</string>
+    <string name="tagline">Your calm, intelligent personal agent</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="sign_in_subtitle">Sync your conversations, tasks, and memories securely across devices.</string>
+    <string name="nav_agent">Agent</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_memory">Memory</string>
+    <string name="nav_persona">Persona</string>
+    <string name="new_chat">New chat</string>
+    <string name="chat_history">Conversations</string>
+    <string name="chat_input_hint">Ask anything, or try English / বাংলা / Banglish…</string>
+    <string name="send_message">Send message</string>
+    <string name="attach_image">Attach photo</string>
+    <string name="voice_input">Voice input</string>
+    <string name="read_aloud">Read aloud</string>
+    <string name="stop_speaking">Stop reading</string>
+    <string name="copy_message">Copy message</string>
+    <string name="copied_feedback">Copied to clipboard</string>
+    <string name="voice_unavailable">Voice input is not available on this device.</string>
+    <string name="tasks_title">Tasks &amp; Focus</string>
+    <string name="magic_add_hint">e.g. Call Rahim tomorrow at 5 PM high priority</string>
+    <string name="magic_add_action">AI Add</string>
+    <string name="add_task">Add task</string>
+    <string name="memory_title">Personal Memory</string>
+    <string name="memory_banner">Aura draws on these memories to tailor every answer, plan, and draft.</string>
+    <string name="add_memory">Add memory</string>
+    <string name="persona_title">Persona &amp; Settings</string>
+    <string name="sign_out">Sign out</string>
+    <string name="save_settings">Save preferences</string>
+    <string name="saved_feedback">Preferences saved</string>
+</resources>

@@ -1,0 +1,242 @@
+{
+  "entities": {
+    "AgentProfile": {
+      "title": "AgentProfile",
+      "description": "User preferences for the Aura personal AI agent assistant.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "agentName": {
+          "type": "string",
+          "description": "Display name chosen for the assistant."
+        },
+        "languageMode": {
+          "type": "string",
+          "enum": ["AUTO", "ENGLISH", "BENGALI", "BANGLISH"],
+          "description": "Preferred reply language mode."
+        },
+        "toneMode": {
+          "type": "string",
+          "enum": ["WARM", "CONCISE", "EXECUTIVE", "CREATIVE"],
+          "description": "Preferred conversational tone."
+        },
+        "customBio": {
+          "type": "string",
+          "description": "Optional user bio and custom instructions for the agent."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "agentName", "languageMode", "toneMode", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A persistent conversation thread between the user and Aura.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short thread title."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Preview of the most recent message."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total number of messages in this thread."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "lastMessagePreview", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a conversation thread with optional AI-extracted action suggestions.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Sender role."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text body."
+        },
+        "hasImage": {
+          "type": "boolean",
+          "description": "Whether the user attached an image to this message."
+        },
+        "suggestedTaskTitle": {
+          "type": "string",
+          "description": "Optional AI-proposed task title."
+        },
+        "suggestedTaskDue": {
+          "type": "string",
+          "description": "Optional AI-proposed due label."
+        },
+        "suggestedTaskPriority": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH"],
+          "description": "Optional AI-proposed task priority."
+        },
+        "suggestedTaskAccepted": {
+          "type": "boolean",
+          "description": "Whether the user accepted the proposed task."
+        },
+        "suggestedMemoryText": {
+          "type": "string",
+          "description": "Optional AI-proposed personal memory note."
+        },
+        "suggestedMemoryCategory": {
+          "type": "string",
+          "enum": ["PREFERENCE", "GOAL", "FACT", "ROUTINE", "CONTACT"],
+          "description": "Optional AI-proposed memory category."
+        },
+        "suggestedMemoryAccepted": {
+          "type": "boolean",
+          "description": "Whether the user saved the proposed memory."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "role", "text", "hasImage", "createdAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Personal task or reminder managed with Aura.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Task title."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes."
+        },
+        "dueLabel": {
+          "type": "string",
+          "description": "Optional human-readable due date/time label."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH"],
+          "description": "Task priority."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the task is completed."
+        },
+        "category": {
+          "type": "string",
+          "description": "Optional task category."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "priority", "completed", "createdAt", "updatedAt"]
+    },
+    "MemoryNote": {
+      "title": "MemoryNote",
+      "description": "Personal fact, preference, or goal remembered by Aura across conversations.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "content": {
+          "type": "string",
+          "description": "Memory content."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["PREFERENCE", "GOAL", "FACT", "ROUTINE", "CONTACT"],
+          "description": "Memory category."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether this memory is prioritized in agent context."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "content", "category", "pinned", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{docId}": {
+      "schema": { "$ref": "#/entities/AgentProfile" },
+      "description": "Stores user-specific Aura agent preferences (document id: settings)."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Stores chat threads owned by the authenticated user."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Stores chat messages within a conversation thread."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "Stores tasks and reminders owned by the authenticated user."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryNote" },
+      "description": "Stores personal memory notes owned by the authenticated user."
+    }
+  }
+}
